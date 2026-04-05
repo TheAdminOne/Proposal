@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Question</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="stage stage-three">
+  <div class="ambient ambient-left"></div>
+  <div class="ambient ambient-right"></div>
+  <div class="romantic-glow romantic-glow-left"></div>
+  <div class="romantic-glow romantic-glow-right"></div>
+
+  <main class="page-wrap">
+    <section class="panel final-panel final-romance-panel">
+      <div class="panel-topline">
+        <span class="chip">Destiny Question</span>
+        <span class="chip subtle">Akash to Anisha</span>
+      </div>
+
+      <section class="final-question-zone">
+        <img id="akash-avatar-final" class="final-avatar-akash" src="images/akash.jpg" alt="Akash" />
+        <h1 id="question-title">Anisha, will you accept this love journey with me?</h1>
+        <p id="question-subtitle">I ask with respect, sincerity, and my full heart. Your answer will always be honored.</p>
+      </section>
+
+      <div class="choice-row">
+        <button id="yes-btn" class="primary-btn" type="button">Yes</button>
+        <button id="no-btn" class="ghost-btn" type="button">No</button>
+      </div>
+
+      <section id="no-flow" class="result-card hidden soft no-flow-card">
+        <h2>Akash's message</h2>
+        <p id="no-flow-text"></p>
+      </section>
+
+      <section id="respect-flow" class="result-card hidden soft respect-flow-card">
+        <h2>I respect your decision</h2>
+        <p>Thank you for your honesty. I will keep respect for your choice, always.</p>
+        <div id="no-signal-box" class="no-signal-box hidden" role="status" aria-live="polite">No signal from Akash...</div>
+        <div id="heartbreak-avatar-wrap" class="heartbreak-avatar-wrap">
+          <img src="images/akash.jpg" alt="Akash" class="heartbreak-avatar" />
+          <span class="heartbreak-crack">💔</span>
+        </div>
+        <button id="bring-back-btn" class="ghost-btn bring-back-btn" type="button">Bring Him Back</button>
+      </section>
+
+      <section id="yes-flow" class="result-card hidden success yes-flow-card">
+        <h2>Love accepted</h2>
+        <p>Two hearts, one journey. Let the celebration begin.</p>
+        <div class="union-stage" id="union-stage">
+          <img src="images/akash.jpg" alt="Akash" class="union-avatar akash-union" />
+          <div class="union-center-heart">💖</div>
+          <img src="images/anisha.jpg" alt="Anisha" class="union-avatar anisha-union" />
+          <div id="bts-cameo-layer" class="bts-cameo-layer"></div>
+          <div id="sparkle-layer" class="sparkle-layer"></div>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script src="stage3.js"></script>
+</body>
+</html>

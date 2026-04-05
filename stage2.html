@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quotations and Confession</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="stage stage-two">
+  <div class="ambient ambient-left"></div>
+  <div class="ambient ambient-right"></div>
+  <div class="romantic-glow romantic-glow-left"></div>
+  <div class="romantic-glow romantic-glow-right"></div>
+
+  <main class="page-wrap">
+    <section class="panel quotes-panel bts-opinion-panel">
+      <header class="bts-hero-head">
+        <div class="panel-topline">
+          <span class="chip">BTS Trust Board</span>
+          <span class="chip subtle">Romantic session</span>
+        </div>
+
+        <div class="bts-logo-wrap" aria-label="BTS style symbol">
+          <span class="bts-logo-wing left"></span>
+          <span class="bts-logo-core">BTS</span>
+          <span class="bts-logo-wing right"></span>
+        </div>
+
+        <h1>Seven stars share their opinions for Anisha</h1>
+        <p>Every opinion card is crafted to build trust, warmth, and emotional clarity.</p>
+      </header>
+
+      <section class="quote-meta" aria-live="polite">
+        <p id="quote-status" class="quote-status"><span class="status-dot"></span>Loading BTS opinions...</p>
+        <p id="quote-counter" class="quote-counter">0 / 9</p>
+      </section>
+
+      <div class="quote-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="quote-progress-fill" class="quote-progress-fill"></div>
+      </div>
+
+      <p class="swipe-hint">Swipe left for next, swipe right for previous. On desktop, use the arrow buttons.</p>
+
+      <div id="quote-stream" class="quote-stream" aria-live="polite"></div>
+
+      <div class="swipe-controls">
+        <button id="prev-card" class="ghost-btn swipe-btn" type="button">◀ Previous</button>
+        <button id="next-card" class="ghost-btn swipe-btn" type="button">Next ▶</button>
+      </div>
+
+      <section id="trust-dialogue" class="trust-dialogue hidden" aria-live="polite">
+        <h2>Trust Dialogue</h2>
+        <p id="trust-dialogue-text"></p>
+      </section>
+
+      <button id="to-stage-3" class="primary-btn" type="button" disabled>Proceed</button>
+      <p class="choice-note">Your next answer is fully your choice.</p>
+    </section>
+  </main>
+
+  <template id="quote-template">
+    <article class="quote-card opinion-card">
+      <span class="card-halo"></span>
+      <div class="quote-head">
+        <img class="quote-avatar" alt="" />
+        <div>
+          <h3 class="quote-name"></h3>
+          <p class="quote-role"></p>
+        </div>
+        <span class="quote-emoji" aria-hidden="true"></span>
+      </div>
+      <p class="quote-line"></p>
+      <p class="quote-dignity"></p>
+      <p class="quote-tagline">For Anisha's heart and trust.</p>
+    </article>
+  </template>
+
+  <script src="stage2.js"></script>
+</body>
+</html>

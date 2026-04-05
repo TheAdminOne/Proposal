@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Messaging Software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="stage stage-one">
+  <div class="ambient ambient-left"></div>
+  <div class="ambient ambient-right"></div>
+
+  <main class="page-wrap">
+    <section class="panel hero-panel">
+      <div id="stage1-intro" class="stage1-intro">
+        <div class="panel-topline">
+          <span class="chip">Private Session</span>
+          <span class="chip subtle">Secret messaging software</span>
+        </div>
+        <h1>Booting private route...</h1>
+        <p>The stars authenticate the secure channel before the quotes session opens.</p>
+
+        <div class="secret-layout">
+          <div>
+            <div id="member-grid" class="member-grid" aria-label="BTS members"></div>
+
+            <div class="loader-wrap">
+              <div class="loader-head">
+                <span id="status-text">Preparing encrypted bridge</span>
+                <span id="progress-text">0%</span>
+              </div>
+              <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+            </div>
+
+            <div class="telemetry-grid" aria-label="Channel telemetry">
+              <article class="telemetry-card">
+                <h3>Channel Integrity</h3>
+                <p id="integrity-value">0%</p>
+              </article>
+              <article class="telemetry-card">
+                <h3>Packet Stream</h3>
+                <p id="packet-value">0 packets</p>
+              </article>
+            </div>
+
+            <div id="countdown-circle" class="countdown-circle hidden" aria-live="polite">
+              <span class="countdown-caption">Messaging software starting</span>
+              <strong id="countdown-number" class="countdown-number">3</strong>
+              <span class="countdown-units">sec</span>
+            </div>
+          </div>
+
+          <aside class="console-card" aria-label="Secret messaging console">
+            <div class="console-head">
+              <span class="console-dot"></span>
+              <strong>Secure Message Relay</strong>
+            </div>
+            <ul id="system-log" class="system-log">
+              <li class="log-line">[BOOT] Starting secure runtime...</li>
+              <li class="log-line">[AUTH] Initializing identity signatures...</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+
+      <section id="stage1-chat" class="stage1-chat hidden" aria-live="polite">
+        <header class="chat-header-stage2">
+          <div class="chat-brand-stage2">
+            <img src="images/anisha.jpg" alt="Anisha" class="chat-avatar-stage2" />
+            <div class="chat-identity-stage1">
+              <h2>Anisha</h2>
+              <p class="chat-status-stage1"><span class="online-dot-stage1"></span>online now • secure chat</p>
+            </div>
+          </div>
+          <div class="chat-header-right-stage1">
+            <span class="chip subtle">end-to-end encrypted</span>
+            <span id="live-datetime-stage1" class="chat-live-time-stage1" aria-live="polite"></span>
+          </div>
+        </header>
+
+        <div class="chat-body-stage2">
+          <div id="chat-stream-stage1" class="chat-stream-stage2"></div>
+          <p class="message-list-note">Tap start conversation to begin the BTS replies.</p>
+        </div>
+
+        <div class="chat-footer-stage2">
+          <button id="start-conversation-btn" class="primary-btn start-conversation-btn" type="button">Start conversation</button>
+          <a id="continue-link" class="primary-btn hidden-link proceed-btn" href="stage2.html">Proceed</a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <template id="member-template">
+    <article class="member-chip">
+      <img class="member-avatar" alt="" />
+      <div class="member-name"></div>
+    </article>
+  </template>
+
+  <template id="message-template-stage1">
+    <article class="chat-bubble-stage2">
+      <div class="chat-meta-stage2">
+        <img class="chat-avatar-small-stage2" alt="" />
+        <span class="chat-name-stage2"></span>
+        <span class="chat-time-stage2"></span>
+      </div>
+      <p class="chat-text-stage2"></p>
+    </article>
+  </template>
+
+  <template id="typing-template-stage1">
+    <article class="typing-stage2">
+      <img class="chat-avatar-small-stage2" alt="" />
+      <div class="typing-dots-stage2"><span></span><span></span><span></span></div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
