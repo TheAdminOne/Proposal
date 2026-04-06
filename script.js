@@ -49,9 +49,6 @@ const startConversationBtn = document.getElementById('start-conversation-btn');
 const messageTemplateStage1 = document.getElementById('message-template-stage1');
 const typingTemplateStage1 = document.getElementById('typing-template-stage1');
 const liveDateTimeStage1 = document.getElementById('live-datetime-stage1');
-const stage1Bgm = document.getElementById('stage1-bgm');
-const musicToggleBtn = document.getElementById('music-toggle-btn');
-const musicPreferenceKey = 'proposal-music-enabled';
 
 const starPrelude = {
   author: 'RM',
@@ -97,112 +94,11 @@ let conversationStarted = false;
 let stage1PreludeShown = false;
 let liveClockTimer = null;
 const chatTimeZone = 'Asia/Kolkata';
-let stage1MusicEnabled = readMusicPreference();
 
 function wait(ms) {
   return new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
-}
-
-function attemptPlay(audio) {
-  if (!audio) {
-    return Promise.resolve();
-  }
-
-  const playPromise = audio.play();
-  if (playPromise && typeof playPromise.catch === 'function') {
-    return playPromise.catch(() => {});
-  }
-
-  return Promise.resolve();
-}
-
-function readMusicPreference() {
-  try {
-    const storedValue = localStorage.getItem(musicPreferenceKey);
-    if (storedValue === null) {
-      return true;
-    }
-
-    return storedValue === 'true';
-  } catch {
-    return true;
-  }
-}
-
-function writeMusicPreference(enabled) {
-  try {
-    localStorage.setItem(musicPreferenceKey, String(enabled));
-  } catch {
-    return;
-  }
-}
-
-function updateMusicButton() {
-  if (!musicToggleBtn) {
-    return;
-  }
-
-  musicToggleBtn.classList.toggle('muted', !stage1MusicEnabled);
-  musicToggleBtn.setAttribute('aria-pressed', String(stage1MusicEnabled));
-  const label = musicToggleBtn.querySelector('.music-label');
-  if (label) {
-    label.textContent = stage1MusicEnabled ? 'Music On' : 'Music Off';
-  }
-}
-
-function toggleStage1Music() {
-  if (!stage1Bgm) {
-    return;
-  }
-
-  stage1MusicEnabled = !stage1MusicEnabled;
-  writeMusicPreference(stage1MusicEnabled);
-
-  if (stage1MusicEnabled) {
-    attemptPlay(stage1Bgm);
-  } else {
-    stage1Bgm.pause();
-  }
-
-  updateMusicButton();
-}
-
-function initStage1Music() {
-  if (musicToggleBtn) {
-    musicToggleBtn.addEventListener('click', toggleStage1Music);
-  }
-
-  if (!stage1Bgm) {
-    if (musicToggleBtn) {
-      musicToggleBtn.disabled = true;
-      musicToggleBtn.classList.add('muted');
-      const label = musicToggleBtn.querySelector('.music-label');
-      if (label) {
-        label.textContent = 'Music N/A';
-      }
-    }
-    return;
-  }
-
-  stage1Bgm.volume = 0.16;
-  stage1Bgm.muted = !stage1MusicEnabled;
-  updateMusicButton();
-  if (stage1MusicEnabled) {
-    attemptPlay(stage1Bgm);
-  }
-
-  const resumeOnGesture = () => {
-    if (stage1MusicEnabled) {
-      attemptPlay(stage1Bgm);
-    }
-    document.removeEventListener('pointerdown', resumeOnGesture);
-    document.removeEventListener('keydown', resumeOnGesture);
-  };
-
-  document.addEventListener('pointerdown', resumeOnGesture, { once: true });
-  document.addEventListener('keydown', resumeOnGesture, { once: true });
 }
 
 function formatMessageTime(date) {
@@ -489,7 +385,6 @@ function updateTelemetry(progress) {
 
 
 function runStageOne() {
-  initStage1Music();
   renderStars();
   updateTelemetry(0);
 

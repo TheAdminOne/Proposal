@@ -13,11 +13,6 @@ const btsCameoLayer = document.getElementById('bts-cameo-layer');
 const akashAvatarFinal = document.getElementById('akash-avatar-final');
 const questionSubtitle = document.getElementById('question-subtitle');
 const akashUnionAvatar = document.querySelector('.akash-union');
-const stage3QuestionBgm = document.getElementById('stage3-question-bgm');
-const stage3SadBgm = document.getElementById('stage3-sad-bgm');
-const stage3HappyBgm = document.getElementById('stage3-happy-bgm');
-const musicToggleBtn = document.getElementById('music-toggle-btn');
-const musicPreferenceKey = 'proposal-music-enabled';
 
 let noTapCount = 0;
 
@@ -39,118 +34,6 @@ const btsMembers = [
 let sparkleTimer = null;
 let timelineTimers = [];
 let signalTimers = [];
-let activeStage3Track = null;
-let stage3MusicEnabled = readMusicPreference();
-
-function readMusicPreference() {
-  try {
-    const storedValue = localStorage.getItem(musicPreferenceKey);
-    if (storedValue === null) {
-      return true;
-    }
-
-    return storedValue === 'true';
-  } catch {
-    return true;
-  }
-}
-
-function writeMusicPreference(enabled) {
-  try {
-    localStorage.setItem(musicPreferenceKey, String(enabled));
-  } catch {
-    return;
-  }
-}
-
-function updateMusicButton() {
-  if (!musicToggleBtn) {
-    return;
-  }
-
-  musicToggleBtn.classList.toggle('muted', !stage3MusicEnabled);
-  musicToggleBtn.setAttribute('aria-pressed', String(stage3MusicEnabled));
-  const label = musicToggleBtn.querySelector('.music-label');
-  if (label) {
-    label.textContent = stage3MusicEnabled ? 'Music On' : 'Music Off';
-  }
-}
-
-function toggleStage3Music() {
-  stage3MusicEnabled = !stage3MusicEnabled;
-  writeMusicPreference(stage3MusicEnabled);
-
-  if (!stage3MusicEnabled) {
-    [stage3QuestionBgm, stage3SadBgm, stage3HappyBgm].forEach((track) => {
-      if (track) {
-        track.pause();
-      }
-    });
-  } else if (activeStage3Track) {
-    attemptPlay(activeStage3Track);
-  }
-
-  updateMusicButton();
-}
-
-function attemptPlay(audio) {
-  if (!audio) {
-    return Promise.resolve();
-  }
-
-  const playPromise = audio.play();
-  if (playPromise && typeof playPromise.catch === 'function') {
-    return playPromise.catch(() => {});
-  }
-
-  return Promise.resolve();
-}
-
-function setStage3Track(nextTrack) {
-  if (!nextTrack || activeStage3Track === nextTrack) {
-    return;
-  }
-
-  [stage3QuestionBgm, stage3SadBgm, stage3HappyBgm].forEach((track) => {
-    if (!track || track === nextTrack) {
-      return;
-    }
-    track.pause();
-    track.currentTime = 0;
-  });
-
-  activeStage3Track = nextTrack;
-  if (stage3MusicEnabled) {
-    attemptPlay(nextTrack);
-  }
-}
-
-function initStage3Music() {
-  if (musicToggleBtn) {
-    musicToggleBtn.addEventListener('click', toggleStage3Music);
-  }
-
-  [stage3QuestionBgm, stage3SadBgm, stage3HappyBgm].forEach((track) => {
-    if (track) {
-      track.volume = 0.38;
-      track.muted = !stage3MusicEnabled;
-    }
-  });
-
-  updateMusicButton();
-  setStage3Track(stage3QuestionBgm);
-
-  const resumeOnGesture = () => {
-    if (stage3MusicEnabled && activeStage3Track) {
-      attemptPlay(activeStage3Track);
-    }
-    document.removeEventListener('pointerdown', resumeOnGesture);
-    document.removeEventListener('keydown', resumeOnGesture);
-  };
-
-  document.addEventListener('pointerdown', resumeOnGesture, { once: true });
-  document.addEventListener('keydown', resumeOnGesture, { once: true });
-}
 
 function hideAllFlows() {
   noFlow.classList.add('hidden');
@@ -318,7 +201,6 @@ function runCelebration() {
 
 function onYes() {
   clearSignalLossSequence();
-  setStage3Track(stage3HappyBgm);
   hideAllFlows();
   yesFlow.classList.remove('hidden');
   yesBtn.disabled = true;
@@ -331,7 +213,6 @@ function onYes() {
 
 function onNo() {
   clearSignalLossSequence();
-  setStage3Track(stage3SadBgm);
   noTapCount += 1;
 
   if (noTapCount === 1) {
@@ -366,7 +247,6 @@ function onNo() {
 
 function onBringBack() {
   clearSignalLossSequence();
-  setStage3Track(stage3QuestionBgm);
   resetCelebrationState();
   noTapCount = 0;
   heartbreakAvatarWrap.classList.remove('heartbreak-end');
@@ -387,7 +267,6 @@ function onBringBack() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initStage3Music();
   yesBtn.addEventListener('click', onYes);
   noBtn.addEventListener('click', onNo);
   bringBackBtn.addEventListener('click', onBringBack);

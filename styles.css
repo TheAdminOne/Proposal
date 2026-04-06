@@ -2032,6 +2032,44 @@ p {
   }
 }
 
+@media (max-width: 420px) {
+  .quote-head {
+    flex-wrap: wrap;
+  }
+
+  .quote-emoji {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .quote-avatar {
+    width: 84px;
+    height: 84px;
+  }
+
+  .quote-line {
+    font-size: clamp(1rem, 5.5vw, 1.25rem);
+  }
+
+  #stage1-chat .chat-bubble-stage2.member,
+  #stage1-chat .chat-bubble-stage2.user,
+  #stage1-chat .typing-stage2 {
+    width: 96%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @keyframes mobileUnionPop {
   from { transform: scale(1); }
   to { transform: scale(1.24); }

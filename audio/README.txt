@@ -1,8 +1,6 @@
-Add your music files in this folder with these exact names:
-- Ranjha(PagaiWorld.com).mp3 (plays softly across full stage1)
-- Magic Shop.mp3 (plays on stage2)
-- KHAIRIYAT BONUS TRACK CHHICHHORE Sushant Shraddha Pritam Amitabh B Arijit Singh _320(PagaiWorld.com).mp3 (plays at stage3 question time)
-- Agar Tum Saath Ho_128-(PagalWorld.Org.Im).mp3 (plays automatically when No is selected)
-- Kesariya(PagaiWorld.com).mp3 (plays automatically when Yes is selected)
+Music setup for this project:
+- Keep exactly one audio file in this folder: song.mp3
+- This same song is used on index.html, stage2.html, and stage3.html
+- Volume is controlled by a shared music system and starts at maximum when enabled
 
-Tip: Keep files in MP3 format for best browser support.
+Tip: Keep song.mp3 in MP3 format for browser compatibility.
