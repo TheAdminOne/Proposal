@@ -2,6 +2,7 @@
   const musicPreferenceKey = 'proposal-music-enabled';
   const musicToggleBtn = document.getElementById('music-toggle-btn');
   const bgm = document.querySelector('audio[id$="bgm"], audio');
+  const isStageOne = document.body.classList.contains('stage-one');
 
   function readMusicPreference() {
     try {
@@ -90,12 +91,33 @@
   bgm.volume = 1;
   bgm.muted = !musicEnabled;
   updateMusicButton();
-  if (musicEnabled) {
+
+  // On stage one, start playback explicitly at countdown 0.
+  if (musicEnabled && !isStageOne) {
     attemptPlay(bgm);
+  } else if (isStageOne) {
+    bgm.pause();
+    bgm.currentTime = 0;
   }
 
+  window.ProposalMusicSystem = {
+    playNow(options = {}) {
+      if (!bgm || !musicEnabled) {
+        return Promise.resolve();
+      }
+
+      if (options.fromStart) {
+        bgm.currentTime = 0;
+      }
+
+      bgm.muted = false;
+      bgm.volume = 1;
+      return attemptPlay(bgm);
+    }
+  };
+
   const resumeOnGesture = () => {
-    if (musicEnabled) {
+    if (musicEnabled && !isStageOne) {
       attemptPlay(bgm);
     }
   };

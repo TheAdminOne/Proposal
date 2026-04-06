@@ -349,6 +349,15 @@ function startStageOneCountdown() {
 
     appendLogLine(`[COUNTDOWN] Messaging software starting in ${value} sec`);
 
+    if (
+      value <= 3 &&
+      value >= 0 &&
+      window.ProposalMusicSystem &&
+      typeof window.ProposalMusicSystem.playNow === 'function'
+    ) {
+      window.ProposalMusicSystem.playNow({ fromStart: value === 3 });
+    }
+
     index += 1;
     if (index < seconds.length) {
       setTimeout(tick, 1000);
