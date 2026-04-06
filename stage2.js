@@ -96,6 +96,9 @@ const trustDialoguePanel = document.getElementById('trust-dialogue');
 const trustDialogueText = document.getElementById('trust-dialogue-text');
 const prevCardBtn = document.getElementById('prev-card');
 const nextCardBtn = document.getElementById('next-card');
+const stage2Bgm = document.getElementById('stage2-bgm');
+const musicToggleBtn = document.getElementById('music-toggle-btn');
+const musicPreferenceKey = 'proposal-music-enabled';
 
 const memberMotionMap = {
   'RM': 'motion-rm',
@@ -110,6 +113,106 @@ const memberMotionMap = {
 let currentIndex = 0;
 const viewedCards = new Set([0]);
 let touchStartX = null;
+let stage2MusicEnabled = readMusicPreference();
+
+function readMusicPreference() {
+  try {
+    const storedValue = localStorage.getItem(musicPreferenceKey);
+    if (storedValue === null) {
+      return true;
+    }
+
+    return storedValue === 'true';
+  } catch {
+    return true;
+  }
+}
+
+function writeMusicPreference(enabled) {
+  try {
+    localStorage.setItem(musicPreferenceKey, String(enabled));
+  } catch {
+    return;
+  }
+}
+
+function updateMusicButton() {
+  if (!musicToggleBtn) {
+    return;
+  }
+
+  musicToggleBtn.classList.toggle('muted', !stage2MusicEnabled);
+  musicToggleBtn.setAttribute('aria-pressed', String(stage2MusicEnabled));
+  const label = musicToggleBtn.querySelector('.music-label');
+  if (label) {
+    label.textContent = stage2MusicEnabled ? 'Music On' : 'Music Off';
+  }
+}
+
+function toggleStage2Music() {
+  if (!stage2Bgm) {
+    return;
+  }
+
+  stage2MusicEnabled = !stage2MusicEnabled;
+  writeMusicPreference(stage2MusicEnabled);
+  if (stage2MusicEnabled) {
+    attemptPlay(stage2Bgm);
+  } else {
+    stage2Bgm.pause();
+  }
+
+  updateMusicButton();
+}
+
+function attemptPlay(audio) {
+  if (!audio) {
+    return Promise.resolve();
+  }
+
+  const playPromise = audio.play();
+  if (playPromise && typeof playPromise.catch === 'function') {
+    return playPromise.catch(() => {});
+  }
+
+  return Promise.resolve();
+}
+
+function initStage2Music() {
+  if (musicToggleBtn) {
+    musicToggleBtn.addEventListener('click', toggleStage2Music);
+  }
+
+  if (!stage2Bgm) {
+    if (musicToggleBtn) {
+      musicToggleBtn.disabled = true;
+      musicToggleBtn.classList.add('muted');
+      const label = musicToggleBtn.querySelector('.music-label');
+      if (label) {
+        label.textContent = 'Music N/A';
+      }
+    }
+    return;
+  }
+
+  stage2Bgm.volume = 0.35;
+  stage2Bgm.muted = !stage2MusicEnabled;
+  updateMusicButton();
+  if (stage2MusicEnabled) {
+    attemptPlay(stage2Bgm);
+  }
+
+  const resumeOnGesture = () => {
+    if (stage2MusicEnabled) {
+      attemptPlay(stage2Bgm);
+    }
+    document.removeEventListener('pointerdown', resumeOnGesture);
+    document.removeEventListener('keydown', resumeOnGesture);
+  };
+
+  document.addEventListener('pointerdown', resumeOnGesture, { once: true });
+  document.addEventListener('keydown', resumeOnGesture, { once: true });
+}
 
 function createQuoteCard(item) {
   const fragment = quoteTemplate.content.cloneNode(true);
@@ -264,6 +367,7 @@ function runQuotes() {
 
 document.addEventListener('DOMContentLoaded', () => {
   runQuotes();
+  initStage2Music();
   nextButton.addEventListener('click', () => {
     window.location.href = 'stage3.html';
   });

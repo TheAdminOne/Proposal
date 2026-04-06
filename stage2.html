@@ -61,6 +61,11 @@
     </section>
   </main>
 
+  <button id="music-toggle-btn" class="music-premium-btn" type="button" aria-pressed="true" aria-label="Toggle background music">
+    <span class="music-dot" aria-hidden="true"></span>
+    <span class="music-label">Music On</span>
+  </button>
+
   <template id="quote-template">
     <article class="quote-card opinion-card">
       <span class="card-halo"></span>
@@ -77,6 +82,10 @@
       <p class="quote-tagline">For Anisha's heart and trust.</p>
     </article>
   </template>
+
+  <audio id="stage2-bgm" preload="auto" loop>
+    <source src="audio/Magic Shop.mp3" type="audio/mpeg" />
+  </audio>
 
   <script src="stage2.js"></script>
 </body>

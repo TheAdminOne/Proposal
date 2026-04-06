@@ -83,16 +83,21 @@
 
         <div class="chat-body-stage2">
           <div id="chat-stream-stage1" class="chat-stream-stage2"></div>
-          <p class="message-list-note">Tap start conversation to begin the BTS replies.</p>
+          <p class="message-list-note">RM is opening the chat. Start Conversation will appear after the first message.</p>
         </div>
 
         <div class="chat-footer-stage2">
-          <button id="start-conversation-btn" class="primary-btn start-conversation-btn" type="button">Start conversation</button>
+          <button id="start-conversation-btn" class="primary-btn start-conversation-btn hidden" type="button">Start conversation</button>
           <a id="continue-link" class="primary-btn hidden-link proceed-btn" href="stage2.html">Proceed</a>
         </div>
       </section>
     </section>
   </main>
+
+  <button id="music-toggle-btn" class="music-premium-btn" type="button" aria-pressed="true" aria-label="Toggle background music">
+    <span class="music-dot" aria-hidden="true"></span>
+    <span class="music-label">Music On</span>
+  </button>
 
   <template id="member-template">
     <article class="member-chip">
@@ -118,6 +123,10 @@
       <div class="typing-dots-stage2"><span></span><span></span><span></span></div>
     </article>
   </template>
+
+  <audio id="stage1-bgm" preload="auto" loop>
+    <source src="audio/Ranjha(PagaiWorld.com).mp3" type="audio/mpeg" />
+  </audio>
 
   <script src="script.js"></script>
 </body>
