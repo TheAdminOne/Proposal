@@ -40,6 +40,12 @@
 
   let musicEnabled = readMusicPreference();
 
+  // Stage one should always begin with music enabled by default.
+  if (isStageOne && !musicEnabled) {
+    musicEnabled = true;
+    writeMusicPreference(true);
+  }
+
   function updateMusicButton() {
     if (!musicToggleBtn) {
       return;
@@ -113,7 +119,26 @@
 
       bgm.muted = false;
       bgm.volume = 1;
-      return attemptPlay(bgm);
+
+      const directPlay = bgm.play();
+      if (!directPlay || typeof directPlay.catch !== 'function') {
+        return Promise.resolve();
+      }
+
+      return directPlay.catch(() => {
+        // Fallback: start muted first, then unmute once playback starts.
+        bgm.muted = true;
+        const mutedPlay = bgm.play();
+        if (!mutedPlay || typeof mutedPlay.catch !== 'function') {
+          return Promise.resolve();
+        }
+
+        return mutedPlay
+          .then(() => {
+            bgm.muted = false;
+          })
+          .catch(() => {});
+      });
     }
   };
 
