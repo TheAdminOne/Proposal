@@ -92,12 +92,13 @@
   bgm.muted = !musicEnabled;
   updateMusicButton();
 
-  // On stage one, start playback explicitly at countdown 0.
-  if (musicEnabled && !isStageOne) {
-    attemptPlay(bgm);
-  } else if (isStageOne) {
-    bgm.pause();
+  // On stage one, start a muted pre-buffer to improve autoplay reliability.
+  if (isStageOne) {
     bgm.currentTime = 0;
+    bgm.muted = true;
+    attemptPlay(bgm);
+  } else if (musicEnabled) {
+    attemptPlay(bgm);
   }
 
   window.ProposalMusicSystem = {
@@ -117,7 +118,7 @@
   };
 
   const resumeOnGesture = () => {
-    if (musicEnabled && !isStageOne) {
+    if (musicEnabled) {
       attemptPlay(bgm);
     }
   };
