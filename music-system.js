@@ -1,5 +1,6 @@
 (function () {
   const musicPreferenceKey = 'proposal-music-enabled';
+  const musicTimeKey = 'proposal-music-current-time';
   const musicToggleBtn = document.getElementById('music-toggle-btn');
   const bgm = document.querySelector('audio[id$="bgm"], audio');
   const isStageOne = document.body.classList.contains('stage-one');
@@ -25,6 +26,30 @@
     }
   }
 
+  function readSavedTime() {
+    try {
+      const value = Number(localStorage.getItem(musicTimeKey));
+      if (Number.isFinite(value) && value >= 0) {
+        return value;
+      }
+      return 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  function writeSavedTime(time) {
+    if (!Number.isFinite(time) || time < 0) {
+      return;
+    }
+
+    try {
+      localStorage.setItem(musicTimeKey, String(time));
+    } catch {
+      return;
+    }
+  }
+
   function attemptPlay(audio) {
     if (!audio) {
       return Promise.resolve();
@@ -39,12 +64,6 @@
   }
 
   let musicEnabled = readMusicPreference();
-
-  // Stage one should always begin with music enabled by default.
-  if (isStageOne && !musicEnabled) {
-    musicEnabled = true;
-    writeMusicPreference(true);
-  }
 
   function updateMusicButton() {
     if (!musicToggleBtn) {
@@ -73,6 +92,7 @@
       attemptPlay(bgm);
     } else {
       bgm.pause();
+      writeSavedTime(bgm.currentTime);
     }
 
     updateMusicButton();
@@ -98,23 +118,33 @@
   bgm.muted = !musicEnabled;
   updateMusicButton();
 
-  // On stage one, start a muted pre-buffer to improve autoplay reliability.
-  if (isStageOne) {
-    bgm.currentTime = 0;
-    bgm.muted = true;
-    attemptPlay(bgm);
-  } else if (musicEnabled) {
+  const savedTime = readSavedTime();
+  if (savedTime > 0) {
+    const restoreTime = () => {
+      if (!Number.isFinite(bgm.duration) || bgm.duration <= 0) {
+        bgm.currentTime = savedTime;
+        return;
+      }
+
+      // Keep time safely within media duration.
+      bgm.currentTime = Math.min(savedTime, Math.max(0, bgm.duration - 0.25));
+    };
+
+    if (bgm.readyState >= 1) {
+      restoreTime();
+    } else {
+      bgm.addEventListener('loadedmetadata', restoreTime, { once: true });
+    }
+  }
+
+  if (musicEnabled && !isStageOne) {
     attemptPlay(bgm);
   }
 
   window.ProposalMusicSystem = {
-    playNow(options = {}) {
+    playNow() {
       if (!bgm || !musicEnabled) {
         return Promise.resolve();
-      }
-
-      if (options.fromStart) {
-        bgm.currentTime = 0;
       }
 
       bgm.muted = false;
@@ -147,6 +177,26 @@
       attemptPlay(bgm);
     }
   };
+
+  let lastSavedAt = 0;
+  const saveProgressThrottled = () => {
+    const now = Date.now();
+    if (now - lastSavedAt < 1000) {
+      return;
+    }
+    lastSavedAt = now;
+    writeSavedTime(bgm.currentTime);
+  };
+
+  bgm.addEventListener('timeupdate', saveProgressThrottled);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      writeSavedTime(bgm.currentTime);
+    }
+  });
+  window.addEventListener('beforeunload', () => {
+    writeSavedTime(bgm.currentTime);
+  });
 
   document.addEventListener('pointerdown', resumeOnGesture, { once: true });
   document.addEventListener('keydown', resumeOnGesture, { once: true });

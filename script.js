@@ -350,7 +350,7 @@ function startStageOneCountdown() {
     appendLogLine(`[COUNTDOWN] Messaging software starting in ${value} sec`);
 
     if (value === 0 && window.ProposalMusicSystem && typeof window.ProposalMusicSystem.playNow === 'function') {
-      window.ProposalMusicSystem.playNow({ fromStart: true });
+      window.ProposalMusicSystem.playNow();
     }
 
     index += 1;
