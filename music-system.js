@@ -1,28 +1,30 @@
 (function () {
-  const musicPreferenceKey = 'proposal-music-enabled';
-  const musicTimeKey = 'proposal-music-current-time';
-  const musicSessionStartedKey = 'proposal-music-session-started';
+  const KEYS = {
+    enabled: 'proposal-music-enabled',
+    time: 'proposal-music-current-time',
+    started: 'proposal-music-session-started'
+  };
+
   const musicToggleBtn = document.getElementById('music-toggle-btn');
   const bgm = document.querySelector('audio[id$="bgm"], audio');
   const isStage1Page = document.body.classList.contains('stage-one-chat');
   let autoplayBlocked = false;
 
-  function readMusicPreference() {
+  function readBool(key, fallback) {
     try {
-      const storedValue = localStorage.getItem(musicPreferenceKey);
+      const storedValue = localStorage.getItem(key);
       if (storedValue === null) {
-        return true;
+        return fallback;
       }
-
       return storedValue === 'true';
     } catch {
-      return true;
+      return fallback;
     }
   }
 
-  function writeMusicPreference(enabled) {
+  function writeBool(key, value) {
     try {
-      localStorage.setItem(musicPreferenceKey, String(enabled));
+      localStorage.setItem(key, String(value));
     } catch {
       return;
     }
@@ -30,7 +32,7 @@
 
   function hasSessionStarted() {
     try {
-      return sessionStorage.getItem(musicSessionStartedKey) === 'true';
+      return sessionStorage.getItem(KEYS.started) === 'true';
     } catch {
       return false;
     }
@@ -38,7 +40,7 @@
 
   function markSessionStarted() {
     try {
-      sessionStorage.setItem(musicSessionStartedKey, 'true');
+      sessionStorage.setItem(KEYS.started, 'true');
     } catch {
       return;
     }
@@ -46,7 +48,7 @@
 
   function readSavedTime() {
     try {
-      const value = Number(localStorage.getItem(musicTimeKey));
+      const value = Number(localStorage.getItem(KEYS.time));
       if (Number.isFinite(value) && value >= 0) {
         return value;
       }
@@ -62,7 +64,7 @@
     }
 
     try {
-      localStorage.setItem(musicTimeKey, String(time));
+      localStorage.setItem(KEYS.time, String(time));
     } catch {
       return;
     }
@@ -113,7 +115,7 @@
     return Promise.resolve();
   }
 
-  let musicEnabled = readMusicPreference();
+  let musicEnabled = readBool(KEYS.enabled, true);
 
   function updateMusicButton() {
     if (!musicToggleBtn) {
@@ -130,7 +132,7 @@
 
   function toggleMusic() {
     musicEnabled = !musicEnabled;
-    writeMusicPreference(musicEnabled);
+    writeBool(KEYS.enabled, musicEnabled);
 
     if (!bgm) {
       updateMusicButton();
@@ -260,6 +262,5 @@
   });
 
   document.addEventListener('pointerdown', resumeOnGesture);
-  document.addEventListener('click', resumeOnGesture);
   document.addEventListener('keydown', resumeOnGesture);
 })();

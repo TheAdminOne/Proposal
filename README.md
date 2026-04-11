@@ -16,12 +16,13 @@ An interactive, story-driven web experience with cinematic transitions, animated
 ## Highlights
 
 - Multi-stage emotional journey:
-  - Stage 1: secure-channel intro, loading simulation, and countdown reveal
+  - Index: secure-channel intro, loading simulation, and countdown reveal
+  - Stage 1: chat-based relationship conversation and progression gate
   - Stage 2: swipe-based cards with progress tracking and trust dialogue
   - Stage 3: choice-driven finale with animated outcomes
 - Single global audio track: `audio/song.mp3`
 - Shared music control system with persistent on/off preference
-- Countdown-based auto music trigger on stage 1
+- Stage-1-first audio start with continuity across stage 2 and stage 3
 - Smooth mobile responsiveness and reduced-motion support
 
 ## Tech Stack
@@ -37,13 +38,19 @@ An interactive, story-driven web experience with cinematic transitions, animated
 
 | Path | Purpose |
 |---|---|
-| `index.html` | Stage 1 entry experience |
+| `index.html` | Intro + countdown gateway |
+| `stage1.html` | Stage 1 live chat experience |
 | `stage2.html` | Stage 2 opinion board |
 | `stage3.html` | Stage 3 final choice flow |
 | `styles.css` | Main visual system and responsive styles |
-| `music-system.js` | Shared music logic across all pages |
-| `script.js` | Stage 1 logic and countdown flow |
+| `music-system.js` | Shared music engine (session + progress + controls) |
+| `app-utils.js` | Shared utility helpers |
+| `script.js` | Index boot and countdown flow |
+| `stage1-data.js` | Stage 1 content dataset |
+| `stage1.js` | Stage 1 chat controller |
+| `stage2-data.js` | Stage 2 quote dataset |
 | `stage2.js` | Stage 2 card/swipe interactions |
+| `stage3-data.js` | Stage 3 finale dataset |
 | `stage3.js` | Stage 3 branching and animations |
 | `audio/song.mp3` | Unified music file |
 | `images/` | Character and visual assets |
@@ -65,9 +72,16 @@ Then visit `http://localhost:5500`.
 ## Music Behavior
 
 - Music is controlled by a single shared system.
-- Stage 1 attempts automatic start with countdown timing.
-- The toggle button can always turn music on or off.
-- Browser autoplay restrictions may still vary by device and browser policy.
+- Music starts from Stage 1 and persists through Stage 2 and Stage 3.
+- Playback progress and on/off preference are remembered across stage navigation.
+- If autoplay is blocked by browser policy, first user interaction resumes playback.
+
+## Architecture
+
+- `script.js` owns only the index boot and countdown-to-stage-1 redirect.
+- `stage1.js` owns the chat experience and consumes `stage1-data.js` plus `app-utils.js`.
+- `stage2.js` and `stage3.js` are controller files that read from their own data modules.
+- Shared concerns live in `music-system.js` and `app-utils.js` instead of being duplicated across pages.
 
 ## Deployment
 

@@ -1,273 +1,221 @@
-const yesBtn = document.getElementById('yes-btn');
-const noBtn = document.getElementById('no-btn');
-const noFlow = document.getElementById('no-flow');
-const noFlowText = document.getElementById('no-flow-text');
-const respectFlow = document.getElementById('respect-flow');
-const noSignalBox = document.getElementById('no-signal-box');
-const heartbreakAvatarWrap = document.getElementById('heartbreak-avatar-wrap');
-const bringBackBtn = document.getElementById('bring-back-btn');
-const yesFlow = document.getElementById('yes-flow');
-const unionStage = document.getElementById('union-stage');
-const sparkleLayer = document.getElementById('sparkle-layer');
-const btsCameoLayer = document.getElementById('bts-cameo-layer');
-const akashAvatarFinal = document.getElementById('akash-avatar-final');
-const questionSubtitle = document.getElementById('question-subtitle');
-const akashUnionAvatar = document.querySelector('.akash-union');
+(() => {
+  const { btsMembers, noMessage, defaultSubtitle } = window.Stage3Data;
 
-let noTapCount = 0;
+  const ui = {
+    yesBtn: document.getElementById('yes-btn'),
+    noBtn: document.getElementById('no-btn'),
+    noFlow: document.getElementById('no-flow'),
+    noFlowText: document.getElementById('no-flow-text'),
+    respectFlow: document.getElementById('respect-flow'),
+    noSignalBox: document.getElementById('no-signal-box'),
+    heartbreakAvatarWrap: document.getElementById('heartbreak-avatar-wrap'),
+    bringBackBtn: document.getElementById('bring-back-btn'),
+    yesFlow: document.getElementById('yes-flow'),
+    unionStage: document.getElementById('union-stage'),
+    sparkleLayer: document.getElementById('sparkle-layer'),
+    btsCameoLayer: document.getElementById('bts-cameo-layer'),
+    akashAvatarFinal: document.getElementById('akash-avatar-final'),
+    questionSubtitle: document.getElementById('question-subtitle'),
+    akashUnionAvatar: document.querySelector('.akash-union')
+  };
 
-const noMessage =
-  'Anisha, before you decide, I want you to know something from my heart. I did not come to you to force a feeling. I came to you because with you I found peace, respect, and a reason to become better every day.\n\nI will value your emotions, your boundaries, your dreams, and your dignity. If you ever choose this journey, I promise to walk beside you with loyalty, patience, and truth.';
+  const state = {
+    noTapCount: 0,
+    sparkleTimer: null,
+    timelineTimers: [],
+    signalTimers: []
+  };
 
-const defaultSubtitle = 'I ask with respect, sincerity, and my full heart. Your answer will always be honored.';
+  const clearTimers = (timers) => {
+    timers.forEach((timer) => clearTimeout(timer));
+    timers.length = 0;
+  };
 
-const btsMembers = [
-  { file: 'rm.png', name: 'RM' },
-  { file: 'jin.png', name: 'Jin' },
-  { file: 'suga.png', name: 'Suga' },
-  { file: 'j-hope.png', name: 'J-Hope' },
-  { file: 'jimin.png', name: 'Jimin' },
-  { file: 'v.png', name: 'V' },
-  { file: 'jung-kook.png', name: 'Jung Kook' }
-];
-
-let sparkleTimer = null;
-let timelineTimers = [];
-let signalTimers = [];
-
-function hideAllFlows() {
-  noFlow.classList.add('hidden');
-  respectFlow.classList.add('hidden');
-  yesFlow.classList.add('hidden');
-}
-
-function clearSignalLossSequence() {
-  signalTimers.forEach((id) => clearTimeout(id));
-  signalTimers = [];
-  document.body.classList.remove('signal-loss-mode');
-  noSignalBox.classList.add('hidden');
-  noSignalBox.classList.remove('blinking', 'fading-out');
-}
-
-function animateTopAvatarToUnion() {
-  return new Promise((resolve) => {
-    const sourceRect = akashAvatarFinal.getBoundingClientRect();
-    const targetRect = akashUnionAvatar.getBoundingClientRect();
-
-    akashAvatarFinal.classList.add('in-transfer');
-    akashUnionAvatar.classList.add('awaiting-arrival');
-
-    const flyingAvatar = document.createElement('img');
-    flyingAvatar.className = 'avatar-flight-clone';
-    flyingAvatar.src = akashAvatarFinal.src;
-    flyingAvatar.alt = 'Akash';
-    flyingAvatar.style.left = `${sourceRect.left}px`;
-    flyingAvatar.style.top = `${sourceRect.top}px`;
-    flyingAvatar.style.width = `${sourceRect.width}px`;
-    flyingAvatar.style.height = `${sourceRect.height}px`;
-    document.body.appendChild(flyingAvatar);
-
-    const loveHeart = document.createElement('div');
-    loveHeart.className = 'love-flight-heart';
-    loveHeart.textContent = '💗';
-    loveHeart.style.left = `${sourceRect.left + sourceRect.width * 0.5 - 37}px`;
-    loveHeart.style.top = `${sourceRect.top - 18}px`;
-    document.body.appendChild(loveHeart);
-
-    const dx = targetRect.left - sourceRect.left;
-    const dy = targetRect.top - sourceRect.top;
-
-    const anim = flyingAvatar.animate(
-      [
-        { transform: 'translate(0px, 0px) scale(1) rotate(0deg)', opacity: 1, offset: 0 },
-        {
-          transform: `translate(${dx * 0.46}px, ${dy * 0.54 - 80}px) scale(1.07) rotate(-9deg)`,
-          opacity: 1,
-          offset: 0.52
-        },
-        { transform: `translate(${dx}px, ${dy}px) scale(0.9) rotate(0deg)`, opacity: 0.95, offset: 1 }
-      ],
-      {
-        duration: 1250,
-        easing: 'cubic-bezier(0.24, 0.78, 0.22, 1)',
-        fill: 'forwards'
-      }
-    );
-
-    loveHeart.classList.add('visible');
-    loveHeart.animate(
-      [
-        { transform: 'translate(0px, 0px) scale(0.55)', opacity: 0 },
-        { transform: `translate(${dx * 0.46}px, ${dy * 0.5 - 78}px) scale(1.05)`, opacity: 1, offset: 0.45 },
-        { transform: `translate(${dx}px, ${dy}px) scale(0.78)`, opacity: 0 }
-      ],
-      {
-        duration: 1250,
-        easing: 'cubic-bezier(0.24, 0.78, 0.22, 1)',
-        fill: 'forwards'
-      }
-    );
-
-    anim.onfinish = () => {
-      flyingAvatar.remove();
-      loveHeart.remove();
-      akashAvatarFinal.classList.add('transferred');
-      akashAvatarFinal.classList.remove('in-transfer');
-      akashUnionAvatar.classList.remove('awaiting-arrival');
-      resolve();
-    };
-  });
-}
-
-function resetCelebrationState() {
-  if (sparkleTimer) {
-    clearInterval(sparkleTimer);
-    sparkleTimer = null;
+  function hideAllFlows() {
+    ui.noFlow.classList.add('hidden');
+    ui.respectFlow.classList.add('hidden');
+    ui.yesFlow.classList.add('hidden');
   }
 
-  timelineTimers.forEach((id) => clearTimeout(id));
-  timelineTimers = [];
+  function clearSignalLossSequence() {
+    clearTimers(state.signalTimers);
+    document.body.classList.remove('signal-loss-mode');
+    ui.noSignalBox.classList.add('hidden');
+    ui.noSignalBox.classList.remove('blinking', 'fading-out');
+  }
 
-  sparkleLayer.innerHTML = '';
-  btsCameoLayer.innerHTML = '';
-  unionStage.classList.remove('magnetized', 'unite', 'bts-party', 'bts-fade', 'collide');
-}
+  function animateTopAvatarToUnion() {
+    return new Promise((resolve) => {
+      const sourceRect = ui.akashAvatarFinal.getBoundingClientRect();
+      const targetRect = ui.akashUnionAvatar.getBoundingClientRect();
+      const dx = targetRect.left - sourceRect.left;
+      const dy = targetRect.top - sourceRect.top;
 
-function createSparkle() {
-  const sparkle = document.createElement('span');
-  sparkle.className = 'sparkle';
-  sparkle.textContent = Math.random() > 0.5 ? '✨' : '💜';
+      ui.akashAvatarFinal.classList.add('in-transfer');
+      ui.akashUnionAvatar.classList.add('awaiting-arrival');
 
-  const x = Math.random() * 100;
-  const delay = Math.random() * 0.25;
-  const duration = 1.8 + Math.random() * 1.2;
+      const flyingAvatar = document.createElement('img');
+      flyingAvatar.className = 'avatar-flight-clone';
+      flyingAvatar.src = ui.akashAvatarFinal.src;
+      flyingAvatar.alt = 'Akash';
+      flyingAvatar.style.left = `${sourceRect.left}px`;
+      flyingAvatar.style.top = `${sourceRect.top}px`;
+      flyingAvatar.style.width = `${sourceRect.width}px`;
+      flyingAvatar.style.height = `${sourceRect.height}px`;
+      document.body.appendChild(flyingAvatar);
 
-  sparkle.style.left = `${x}%`;
-  sparkle.style.animationDelay = `${delay}s`;
-  sparkle.style.animationDuration = `${duration}s`;
+      const heart = document.createElement('div');
+      heart.className = 'love-flight-heart';
+      heart.textContent = '💗';
+      heart.style.left = `${sourceRect.left + sourceRect.width * 0.5 - 37}px`;
+      heart.style.top = `${sourceRect.top - 18}px`;
+      document.body.appendChild(heart);
 
-  sparkleLayer.appendChild(sparkle);
-  setTimeout(() => {
-    if (sparkle.parentNode) {
-      sparkle.remove();
-    }
-  }, Math.ceil((delay + duration) * 1000));
-}
+      flyingAvatar.animate(
+        [
+          { transform: 'translate(0px, 0px) scale(1)', opacity: 1, offset: 0 },
+          { transform: `translate(${dx * 0.46}px, ${dy * 0.54 - 80}px) scale(1.07) rotate(-9deg)`, opacity: 1, offset: 0.52 },
+          { transform: `translate(${dx}px, ${dy}px) scale(0.9)`, opacity: 0.95, offset: 1 }
+        ],
+        { duration: 1250, easing: 'cubic-bezier(0.24, 0.78, 0.22, 1)', fill: 'forwards' }
+      ).onfinish = () => {
+        flyingAvatar.remove();
+        heart.remove();
+        ui.akashAvatarFinal.classList.add('transferred');
+        ui.akashAvatarFinal.classList.remove('in-transfer');
+        ui.akashUnionAvatar.classList.remove('awaiting-arrival');
+        resolve();
+      };
 
-function runCelebration() {
-  resetCelebrationState();
-  unionStage.classList.add('magnetized');
-
-  timelineTimers.push(setTimeout(() => {
-    unionStage.classList.add('unite');
-  }, 560));
-
-  timelineTimers.push(setTimeout(() => {
-    btsMembers.forEach((member, index) => {
-      const avatar = document.createElement('img');
-      avatar.className = 'bts-cameo';
-      avatar.src = `images/${member.file}`;
-      avatar.alt = member.name;
-      const angle = (index / btsMembers.length) * Math.PI * 2;
-      const x = Math.cos(angle) * 150;
-      const y = Math.sin(angle) * 74;
-      avatar.style.setProperty('--member-index', String(index));
-      avatar.style.setProperty('--bts-x', `${x.toFixed(1)}px`);
-      avatar.style.setProperty('--bts-y', `${y.toFixed(1)}px`);
-      btsCameoLayer.appendChild(avatar);
+      heart.classList.add('visible');
+      heart.animate(
+        [
+          { transform: 'translate(0px, 0px) scale(0.55)', opacity: 0 },
+          { transform: `translate(${dx * 0.46}px, ${dy * 0.5 - 78}px) scale(1.05)`, opacity: 1, offset: 0.45 },
+          { transform: `translate(${dx}px, ${dy}px) scale(0.78)`, opacity: 0 }
+        ],
+        { duration: 1250, easing: 'cubic-bezier(0.24, 0.78, 0.22, 1)', fill: 'forwards' }
+      );
     });
-    unionStage.classList.add('bts-party');
-  }, 1200));
-
-  timelineTimers.push(setTimeout(() => {
-    unionStage.classList.add('bts-fade');
-  }, 2550));
-
-  timelineTimers.push(setTimeout(() => {
-    unionStage.classList.add('collide');
-  }, 3450));
-
-  let burstCount = 0;
-
-  sparkleTimer = setInterval(() => {
-    createSparkle();
-    burstCount += 1;
-    if (burstCount > 92) {
-      clearInterval(sparkleTimer);
-      sparkleTimer = null;
-    }
-  }, 80);
-}
-
-function onYes() {
-  clearSignalLossSequence();
-  hideAllFlows();
-  yesFlow.classList.remove('hidden');
-  yesBtn.disabled = true;
-  noBtn.disabled = true;
-  noBtn.textContent = 'No';
-  animateTopAvatarToUnion().then(() => {
-    runCelebration();
-  });
-}
-
-function onNo() {
-  clearSignalLossSequence();
-  noTapCount += 1;
-
-  if (noTapCount === 1) {
-    hideAllFlows();
-    noFlow.classList.remove('hidden');
-    noFlowText.textContent = noMessage;
-    noBtn.textContent = 'No (final)';
-    return;
   }
 
-  hideAllFlows();
-  respectFlow.classList.remove('hidden');
-  heartbreakAvatarWrap.classList.add('heartbreak-end');
-  akashAvatarFinal.classList.add('no-signal');
-  questionSubtitle.textContent = 'No signal from Akash...';
-  yesBtn.disabled = true;
-  noBtn.disabled = true;
+  function resetCelebrationState() {
+    if (state.sparkleTimer) {
+      clearInterval(state.sparkleTimer);
+      state.sparkleTimer = null;
+    }
 
-  noSignalBox.classList.remove('hidden');
-  noSignalBox.classList.add('blinking');
+    clearTimers(state.timelineTimers);
+    ui.sparkleLayer.innerHTML = '';
+    ui.btsCameoLayer.innerHTML = '';
+    ui.unionStage.classList.remove('magnetized', 'unite', 'bts-party', 'bts-fade', 'collide');
+  }
 
-  signalTimers.push(setTimeout(() => {
-    noSignalBox.classList.add('fading-out');
-  }, 2400));
+  function createSparkle() {
+    const sparkle = document.createElement('span');
+    sparkle.className = 'sparkle';
+    sparkle.textContent = Math.random() > 0.5 ? '✨' : '💜';
+    sparkle.style.left = `${Math.random() * 100}%`;
+    sparkle.style.animationDelay = `${Math.random() * 0.25}s`;
+    sparkle.style.animationDuration = `${1.8 + Math.random() * 1.2}s`;
+    ui.sparkleLayer.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 3100);
+  }
 
-  signalTimers.push(setTimeout(() => {
-    noSignalBox.classList.add('hidden');
-    noSignalBox.classList.remove('blinking', 'fading-out');
-    document.body.classList.add('signal-loss-mode');
-  }, 3400));
-}
+  function runCelebration() {
+    resetCelebrationState();
+    ui.unionStage.classList.add('magnetized');
 
-function onBringBack() {
-  clearSignalLossSequence();
-  resetCelebrationState();
-  noTapCount = 0;
-  heartbreakAvatarWrap.classList.remove('heartbreak-end');
-  akashAvatarFinal.classList.remove('no-signal');
-  akashAvatarFinal.classList.remove('transferred', 'in-transfer');
-  akashAvatarFinal.classList.add('restored');
-  akashUnionAvatar.classList.remove('awaiting-arrival');
-  questionSubtitle.textContent = defaultSubtitle;
+    state.timelineTimers.push(setTimeout(() => ui.unionStage.classList.add('unite'), 560));
+    state.timelineTimers.push(setTimeout(() => {
+      btsMembers.forEach((member, index) => {
+        const avatar = document.createElement('img');
+        avatar.className = 'bts-cameo';
+        avatar.src = `images/${member.file}`;
+        avatar.alt = member.name;
+        const angle = (index / btsMembers.length) * Math.PI * 2;
+        avatar.style.setProperty('--member-index', String(index));
+        avatar.style.setProperty('--bts-x', `${Math.cos(angle) * 150}px`);
+        avatar.style.setProperty('--bts-y', `${Math.sin(angle) * 74}px`);
+        ui.btsCameoLayer.appendChild(avatar);
+      });
+      ui.unionStage.classList.add('bts-party');
+    }, 1200));
+    state.timelineTimers.push(setTimeout(() => ui.unionStage.classList.add('bts-fade'), 2550));
+    state.timelineTimers.push(setTimeout(() => ui.unionStage.classList.add('collide'), 3450));
 
-  hideAllFlows();
-  yesBtn.disabled = false;
-  noBtn.disabled = false;
-  noBtn.textContent = 'No';
+    let burstCount = 0;
+    state.sparkleTimer = setInterval(() => {
+      createSparkle();
+      burstCount += 1;
+      if (burstCount > 92) {
+        clearInterval(state.sparkleTimer);
+        state.sparkleTimer = null;
+      }
+    }, 80);
+  }
 
-  setTimeout(() => {
-    akashAvatarFinal.classList.remove('restored');
-  }, 700);
-}
+  function onYes() {
+    clearSignalLossSequence();
+    hideAllFlows();
+    ui.yesFlow.classList.remove('hidden');
+    ui.yesBtn.disabled = true;
+    ui.noBtn.disabled = true;
+    ui.noBtn.textContent = 'No';
+    animateTopAvatarToUnion().then(runCelebration);
+  }
 
-document.addEventListener('DOMContentLoaded', () => {
-  yesBtn.addEventListener('click', onYes);
-  noBtn.addEventListener('click', onNo);
-  bringBackBtn.addEventListener('click', onBringBack);
-}, { once: true });
+  function onNo() {
+    clearSignalLossSequence();
+    state.noTapCount += 1;
+
+    if (state.noTapCount === 1) {
+      hideAllFlows();
+      ui.noFlow.classList.remove('hidden');
+      ui.noFlowText.textContent = noMessage;
+      ui.noBtn.textContent = 'No (final)';
+      return;
+    }
+
+    hideAllFlows();
+    ui.respectFlow.classList.remove('hidden');
+    ui.heartbreakAvatarWrap.classList.add('heartbreak-end');
+    ui.akashAvatarFinal.classList.add('no-signal');
+    ui.questionSubtitle.textContent = 'No signal from Akash...';
+    ui.yesBtn.disabled = true;
+    ui.noBtn.disabled = true;
+    ui.noSignalBox.classList.remove('hidden');
+    ui.noSignalBox.classList.add('blinking');
+
+    state.signalTimers.push(setTimeout(() => ui.noSignalBox.classList.add('fading-out'), 2400));
+    state.signalTimers.push(setTimeout(() => {
+      ui.noSignalBox.classList.add('hidden');
+      ui.noSignalBox.classList.remove('blinking', 'fading-out');
+      document.body.classList.add('signal-loss-mode');
+    }, 3400));
+  }
+
+  function onBringBack() {
+    clearSignalLossSequence();
+    resetCelebrationState();
+    state.noTapCount = 0;
+    ui.heartbreakAvatarWrap.classList.remove('heartbreak-end');
+    ui.akashAvatarFinal.classList.remove('no-signal', 'transferred', 'in-transfer');
+    ui.akashAvatarFinal.classList.add('restored');
+    ui.akashUnionAvatar.classList.remove('awaiting-arrival');
+    ui.questionSubtitle.textContent = defaultSubtitle;
+    hideAllFlows();
+    ui.yesBtn.disabled = false;
+    ui.noBtn.disabled = false;
+    ui.noBtn.textContent = 'No';
+    setTimeout(() => ui.akashAvatarFinal.classList.remove('restored'), 700);
+  }
+
+  function init() {
+    ui.yesBtn.addEventListener('click', onYes);
+    ui.noBtn.addEventListener('click', onNo);
+    ui.bringBackBtn.addEventListener('click', onBringBack);
+  }
+
+  document.addEventListener('DOMContentLoaded', init, { once: true });
+})();

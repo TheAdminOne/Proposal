@@ -1,8 +1,10 @@
 :root {
   color-scheme: dark;
   --bg: #050813;
-  --panel: rgba(10, 16, 36, 0.86);
+  --panel: rgba(10, 16, 36, 0.88);
+  --panel-strong: rgba(8, 13, 28, 0.96);
   --border: rgba(160, 214, 255, 0.2);
+  --border-strong: rgba(180, 228, 255, 0.3);
   --text: #eff5ff;
   --muted: #a7b8d8;
   --accent: #67d8ff;
@@ -10,6 +12,10 @@
   --green: #26d36a;
   --danger: #ff7f9f;
   --shadow: 0 30px 80px rgba(0, 0, 0, 0.52);
+  --shadow-soft: 0 16px 38px rgba(0, 0, 0, 0.26);
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 14px;
 }
 
 * {
@@ -25,11 +31,14 @@ body {
   margin: 0;
   font-family: "Outfit", sans-serif;
   color: var(--text);
+  background-color: var(--bg);
   background:
     radial-gradient(circle at 10% 8%, rgba(103, 216, 255, 0.18), transparent 30%),
     radial-gradient(circle at 92% 90%, rgba(38, 211, 106, 0.12), transparent 30%),
     linear-gradient(165deg, #04070f 0%, #060d1a 52%, #081020 100%);
   overflow-x: hidden;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
 }
 
 .hidden {
@@ -73,18 +82,18 @@ body::before {
 }
 
 .page-wrap {
-  width: min(1000px, calc(100vw - 20px));
+  width: min(1080px, calc(100vw - 24px));
   margin: 0 auto;
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 12px 0;
+  padding: 16px 0;
 }
 
 .panel {
   width: min(980px, 100%);
-  border-radius: 24px;
-  padding: 24px;
+  border-radius: var(--radius-lg);
+  padding: 26px;
   border: 1px solid var(--border);
   background: var(--panel);
   box-shadow: var(--shadow);
@@ -135,7 +144,8 @@ h3 {
 
 h1 {
   margin: 16px 0 8px;
-  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+  line-height: 1.05;
 }
 
 p {
@@ -168,7 +178,7 @@ p {
 }
 
 .member-chip {
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(7, 13, 28, 0.6);
   padding: 12px;
@@ -200,7 +210,7 @@ p {
 .loader-wrap {
   margin-top: 18px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.03);
   padding: 16px;
 }
@@ -213,7 +223,7 @@ p {
 }
 
 .telemetry-card {
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(6, 10, 22, 0.65);
   padding: 10px;
@@ -287,10 +297,10 @@ p {
 }
 
 .console-card {
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   border: 1px solid rgba(155, 234, 255, 0.22);
   background: linear-gradient(160deg, rgba(6, 13, 28, 0.95), rgba(8, 12, 24, 0.84));
-  padding: 12px;
+  padding: 14px;
   min-height: 100%;
 }
 
@@ -377,6 +387,15 @@ p {
   transition: opacity 0.2s ease;
 }
 
+.primary-btn:focus-visible,
+.ghost-btn:focus-visible,
+.music-premium-btn:focus-visible,
+.bring-back-btn:focus-visible,
+.hidden-link:focus-visible {
+  outline: 2px solid rgba(147, 223, 255, 0.82);
+  outline-offset: 3px;
+}
+
 .hidden-link.show {
   opacity: 1;
   pointer-events: auto;
@@ -404,7 +423,7 @@ p {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  border-radius: 18px;
+  border-radius: var(--radius-md);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
 }
@@ -440,7 +459,7 @@ p {
 .chat-bubble-stage2 {
   width: fit-content;
   max-width: min(560px, 92%);
-  border-radius: 18px;
+  border-radius: var(--radius-md);
   padding: 10px 12px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.04);
@@ -497,7 +516,7 @@ p {
   gap: 8px;
   width: fit-content;
   max-width: min(560px, 92%);
-  border-radius: 18px;
+  border-radius: var(--radius-md);
   padding: 10px 12px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.04);
@@ -564,7 +583,7 @@ p {
 }
 
 #stage1-chat .chat-header-stage2 {
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   border: 1px solid rgba(116, 203, 255, 0.28);
   background: linear-gradient(120deg, rgba(16, 35, 65, 0.94), rgba(13, 26, 49, 0.94));
   box-shadow: 0 18px 36px rgba(2, 10, 24, 0.44);
@@ -620,7 +639,7 @@ p {
 
 #stage1-chat .chat-body-stage2 {
   gap: 10px;
-  border-radius: 18px;
+  border-radius: var(--radius-md);
   padding: 10px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background:
@@ -637,7 +656,7 @@ p {
   align-content: start;
   grid-auto-rows: max-content;
   padding: 12px;
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   border: 1px solid rgba(154, 228, 255, 0.15);
   background:
     radial-gradient(circle at 22% 18%, rgba(125, 208, 255, 0.12), transparent 28%),
@@ -702,7 +721,7 @@ p {
 #stage1-chat .chat-footer-stage2 {
   margin-top: 0;
   padding: 10px;
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: linear-gradient(120deg, rgba(16, 33, 60, 0.72), rgba(8, 23, 44, 0.72));
 }
@@ -908,7 +927,7 @@ p {
 
 .quote-card {
   position: relative;
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   border: 1px solid rgba(173, 225, 255, 0.18);
   background: linear-gradient(145deg, rgba(15, 31, 60, 0.72), rgba(11, 25, 48, 0.72));
   box-shadow: 0 14px 26px rgba(2, 10, 24, 0.3);
@@ -1147,7 +1166,7 @@ p {
 
 .trust-dialogue {
   margin-top: 16px;
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   border: 1px solid rgba(255, 185, 216, 0.32);
   padding: 14px;
   background: linear-gradient(145deg, rgba(45, 21, 56, 0.7), rgba(19, 34, 64, 0.72));
@@ -1292,7 +1311,7 @@ p {
 
 .result-card {
   margin-top: 16px;
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.04);
   padding: 16px;
@@ -1322,6 +1341,68 @@ p {
     radial-gradient(circle at 18% 16%, rgba(255, 166, 203, 0.14), transparent 34%),
     radial-gradient(circle at 83% 78%, rgba(117, 214, 255, 0.14), transparent 34%),
     linear-gradient(160deg, rgba(24, 18, 45, 0.95), rgba(15, 25, 49, 0.95));
+}
+
+@media (max-width: 900px) {
+  .panel {
+    padding: 20px;
+  }
+
+  .secret-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-meta,
+  .panel-topline,
+  .chat-header-stage2 {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .quote-card,
+  .chat-bubble-stage2,
+  .typing-stage2 {
+    max-width: 100%;
+  }
+
+  .music-premium-btn {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-wrap {
+    width: min(100vw - 12px, 100%);
+    padding: 8px 0;
+  }
+
+  .panel {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  h1 {
+    font-size: clamp(1.7rem, 8vw, 2.5rem);
+  }
+
+  .chat-stream-stage2,
+  #stage1-chat .chat-stream-stage2,
+  .quote-stream {
+    max-height: none;
+    height: auto;
+    min-height: 0;
+  }
+
+  .chat-shell,
+  .hero-panel.chat-mode .stage1-chat {
+    min-height: auto;
+  }
+
+  .music-premium-btn {
+    min-width: 124px;
+    padding: 9px 12px;
+  }
 }
 
 .final-question-zone {

@@ -1,232 +1,173 @@
-const continueLink = document.getElementById('continue-link');
-const chatStreamStage1 = document.getElementById('chat-stream-stage1');
-const startConversationBtn = document.getElementById('start-conversation-btn');
-const messageTemplateStage1 = document.getElementById('message-template-stage1');
-const typingTemplateStage1 = document.getElementById('typing-template-stage1');
-const liveDateTimeStage1 = document.getElementById('live-datetime-stage1');
+(() => {
+  const { wait, formatTime } = window.ProposalUtils;
+  const {
+    chatTimeZone,
+    starPrelude,
+    btsSupportReplies,
+    starCallAkashReplies,
+    akashConfessionReplies
+  } = window.Stage1Data;
 
-const starPrelude = {
-  author: 'RM',
-  image: 'images/rm.png',
-  text: 'Anisha, we need a short heart-to-heart about Akash. Start the conversation when you are ready.'
-};
+  const ui = {
+    continueLink: document.getElementById('continue-link'),
+    chatStream: document.getElementById('chat-stream-stage1'),
+    startBtn: document.getElementById('start-conversation-btn'),
+    messageTemplate: document.getElementById('message-template-stage1'),
+    typingTemplate: document.getElementById('typing-template-stage1'),
+    liveClock: document.getElementById('live-datetime-stage1')
+  };
 
-const btsSupportReplies = [
-  { author: 'RM', image: 'images/rm.png', text: 'You and Akash already share trust. A relationship can grow beautifully from that.' },
-  { author: 'Jin', image: 'images/jin.png', text: 'If someone protects your smile this gently, that person deserves a chance.' },
-  { author: 'Suga', image: 'images/suga.png', text: 'He is consistent, serious, and honest. This is not a temporary emotion.' },
-  { author: 'J-Hope', image: 'images/j-hope.png', text: 'Your vibe together is warm and safe. You should step into it.' },
-  { author: 'Jimin', image: 'images/jimin.png', text: 'The way he speaks about you is pure. This can become real love.' },
-  { author: 'V', image: 'images/v.png', text: 'Some bonds feel poetic from the start. Yours with Akash is one of them.' },
-  { author: 'Jung Kook', image: 'images/jung-kook.png', text: 'He has courage to love deeply. Relationship is the right next step.' }
-];
+  const state = {
+    started: false,
+    preludeShown: false,
+    clockTimer: null
+  };
 
-const starCallAkashReplies = [
-  { author: 'RM', image: 'images/rm.png', text: 'Team, call Akash into this channel now.' },
-  { author: 'Jin', image: 'images/jin.png', text: 'Calling Akash. He should speak directly from his heart.' },
-  { author: 'Suga', image: 'images/suga.png', text: 'Akash, join the room and handle this honestly.' },
-  { author: 'J-Hope', image: 'images/j-hope.png', text: 'Secure invite sent. Akash is entering chat.' },
-  { author: 'Jimin', image: 'images/jimin.png', text: 'Anisha, please hear him once with an open heart.' },
-  { author: 'V', image: 'images/v.png', text: 'Akash, this is your moment. Say the truth.' },
-  { author: 'Jung Kook', image: 'images/jung-kook.png', text: 'Connection complete. Akash has joined the chat.' }
-];
-
-const akashConfessionReplies = [
-  {
-    author: 'Akash',
-    image: 'images/akash.jpg',
-    text: 'Anisha, I know you said we are just friends, but I have to be honest. I really love you and you are my crush.'
-  },
-  {
-    author: 'Akash',
-    image: 'images/akash.jpg',
-    text: 'I will always respect your pace. If you give me one chance, I will protect your peace and love you truly.'
-  }
-];
-
-let conversationStarted = false;
-let stage1PreludeShown = false;
-let liveClockTimer = null;
-const chatTimeZone = 'Asia/Kolkata';
-
-function wait(ms) {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms);
-  });
-}
-
-function formatMessageTime(date) {
-  return new Intl.DateTimeFormat('en-US', {
+  const messageTimeFormat = {
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
     hour12: false,
     timeZone: chatTimeZone
-  }).format(date);
-}
+  };
 
-function formatLiveTimeOnly(date) {
-  return new Intl.DateTimeFormat('en-US', {
+  const liveTimeFormat = {
     hour: 'numeric',
     minute: '2-digit',
     second: '2-digit',
     hour12: true,
     timeZone: chatTimeZone
-  }).format(date);
-}
-
-function startLiveDateTime() {
-  if (!liveDateTimeStage1 || liveClockTimer) {
-    return;
-  }
-
-  const update = () => {
-    const now = new Date();
-    liveDateTimeStage1.textContent = formatLiveTimeOnly(now);
   };
 
-  update();
-  liveClockTimer = setInterval(update, 1000);
-}
+  function appendMessage(payload) {
+    const fragment = ui.messageTemplate.content.cloneNode(true);
+    const card = fragment.querySelector('.chat-bubble-stage2');
+    const avatar = fragment.querySelector('.chat-avatar-small-stage2');
+    const name = fragment.querySelector('.chat-name-stage2');
+    const time = fragment.querySelector('.chat-time-stage2');
+    const body = fragment.querySelector('.chat-text-stage2');
+    const timestamp = payload.timestamp instanceof Date ? payload.timestamp : new Date();
 
-function createStage1MessageCard({ author, image, text, type, timestamp }) {
-  const fragment = messageTemplateStage1.content.cloneNode(true);
-  const card = fragment.querySelector('.chat-bubble-stage2');
-  const avatar = fragment.querySelector('.chat-avatar-small-stage2');
-  const name = fragment.querySelector('.chat-name-stage2');
-  const time = fragment.querySelector('.chat-time-stage2');
-  const body = fragment.querySelector('.chat-text-stage2');
-  const messageTime = timestamp instanceof Date ? timestamp : new Date();
+    card.classList.add(payload.type);
+    avatar.src = payload.image;
+    avatar.alt = payload.author;
+    name.textContent = payload.type === 'system' ? 'System' : payload.author;
+    time.textContent = formatTime(timestamp, messageTimeFormat);
+    body.textContent = payload.text;
 
-  card.classList.add(type);
-  avatar.src = image;
-  avatar.alt = author;
-  name.textContent = author;
-  time.textContent = formatMessageTime(messageTime);
-  body.textContent = text;
+    if (payload.type === 'system') {
+      avatar.style.display = 'none';
+    }
 
-  if (type === 'system') {
-    avatar.style.display = 'none';
-    name.textContent = 'System';
+    ui.chatStream.appendChild(fragment);
+    ui.chatStream.scrollTop = ui.chatStream.scrollHeight;
   }
 
-  return fragment;
-}
-
-function appendStage1Message(payload) {
-  const enrichedPayload = {
-    ...payload,
-    timestamp: payload.timestamp instanceof Date ? payload.timestamp : new Date()
-  };
-  chatStreamStage1.appendChild(createStage1MessageCard(enrichedPayload));
-  chatStreamStage1.scrollTop = chatStreamStage1.scrollHeight;
-}
-
-function appendStage1Typing(image) {
-  const fragment = typingTemplateStage1.content.cloneNode(true);
-  fragment.querySelector('.chat-avatar-small-stage2').src = image;
-  const node = fragment.firstElementChild;
-  chatStreamStage1.appendChild(fragment);
-  chatStreamStage1.scrollTop = chatStreamStage1.scrollHeight;
-  return node;
-}
-
-function removeStage1Typing(node) {
-  if (node && node.parentNode) {
-    node.remove();
-  }
-}
-
-async function playIncomingMessage(payload, typingDelay = 1120, waitAfter = 1240) {
-  const typing = appendStage1Typing(payload.image);
-  await wait(typingDelay);
-  removeStage1Typing(typing);
-  appendStage1Message({ ...payload, type: 'member' });
-  await wait(waitAfter);
-}
-
-async function showRmPreludeThenEnableStart() {
-  if (stage1PreludeShown) {
-    return;
+  function appendTyping(image) {
+    const fragment = ui.typingTemplate.content.cloneNode(true);
+    fragment.querySelector('.chat-avatar-small-stage2').src = image;
+    const node = fragment.firstElementChild;
+    ui.chatStream.appendChild(fragment);
+    ui.chatStream.scrollTop = ui.chatStream.scrollHeight;
+    return node;
   }
 
-  stage1PreludeShown = true;
-
-  if (startConversationBtn) {
-    startConversationBtn.disabled = true;
-    startConversationBtn.textContent = 'Incoming message...';
+  async function playIncoming(payload, typingDelay = 1120, waitAfter = 1240) {
+    const typing = appendTyping(payload.image);
+    await wait(typingDelay);
+    if (typing && typing.parentNode) {
+      typing.remove();
+    }
+    appendMessage({ ...payload, type: 'member' });
+    await wait(waitAfter);
   }
 
-  await playIncomingMessage(starPrelude, 1040, 980);
-
-  if (startConversationBtn) {
-    startConversationBtn.classList.remove('hidden');
-    startConversationBtn.disabled = false;
-    startConversationBtn.textContent = 'Start conversation';
-  }
-}
-
-async function startStage1Conversation() {
-  if (conversationStarted) {
-    return;
+  async function playBatch(replies, typingDelay, waitAfter) {
+    for (const reply of replies) {
+      await playIncoming(reply, typingDelay, waitAfter);
+    }
   }
 
-  if (window.ProposalMusicSystem && typeof window.ProposalMusicSystem.ensureStartedFromGesture === 'function') {
-    window.ProposalMusicSystem.ensureStartedFromGesture();
+  function startClock() {
+    if (!ui.liveClock || state.clockTimer) {
+      return;
+    }
+
+    const update = () => {
+      ui.liveClock.textContent = formatTime(new Date(), liveTimeFormat);
+    };
+
+    update();
+    state.clockTimer = setInterval(update, 1000);
   }
 
-  conversationStarted = true;
-  startConversationBtn.disabled = true;
-  startConversationBtn.textContent = 'Conversation in progress...';
-  startConversationBtn.classList.add('hidden');
+  async function showPreludeAndEnableStart() {
+    if (state.preludeShown) {
+      return;
+    }
 
-  appendStage1Message({
-    author: 'Anisha',
-    image: 'images/anisha.jpg',
-    text: 'Hi everyone, I want to know the truth about Akash. What do you think?',
-    type: 'user'
-  });
-  await wait(1320);
+    state.preludeShown = true;
+    ui.startBtn.disabled = true;
+    ui.startBtn.textContent = 'Incoming message...';
 
-  for (const reply of btsSupportReplies) {
-    await playIncomingMessage(reply, 1120, 1260);
+    await playIncoming(starPrelude, 1040, 980);
+
+    ui.startBtn.classList.remove('hidden');
+    ui.startBtn.disabled = false;
+    ui.startBtn.textContent = 'Start conversation';
   }
 
-  appendStage1Message({
-    author: 'Anisha',
-    image: 'images/anisha.jpg',
-    text: 'But we are just friends... I never thought beyond that.',
-    type: 'user'
-  });
-  await wait(1400);
+  async function startConversation() {
+    if (state.started) {
+      return;
+    }
 
-  for (const reply of starCallAkashReplies) {
-    await playIncomingMessage(reply, 1080, 1220);
+    if (window.ProposalMusicSystem && typeof window.ProposalMusicSystem.ensureStartedFromGesture === 'function') {
+      window.ProposalMusicSystem.ensureStartedFromGesture();
+    }
+
+    state.started = true;
+    ui.startBtn.disabled = true;
+    ui.startBtn.textContent = 'Conversation in progress...';
+    ui.startBtn.classList.add('hidden');
+
+    appendMessage({
+      author: 'Anisha',
+      image: 'images/anisha.jpg',
+      text: 'Hi everyone, I want to know the truth about Akash. What do you think?',
+      type: 'user'
+    });
+    await wait(1320);
+
+    await playBatch(btsSupportReplies, 1120, 1260);
+
+    appendMessage({
+      author: 'Anisha',
+      image: 'images/anisha.jpg',
+      text: 'But we are just friends... I never thought beyond that.',
+      type: 'user'
+    });
+    await wait(1400);
+
+    await playBatch(starCallAkashReplies, 1080, 1220);
+    await playBatch(akashConfessionReplies, 1300, 1440);
+
+    appendMessage({
+      author: 'System',
+      image: 'images/anisha.jpg',
+      text: '[AUTH] Token expired. Session expired.',
+      type: 'system'
+    });
+
+    await wait(1160);
+    ui.continueLink.classList.add('show');
   }
 
-  for (const reply of akashConfessionReplies) {
-    await playIncomingMessage(reply, 1300, 1440);
+  function init() {
+    startClock();
+    ui.startBtn.addEventListener('click', startConversation, { once: true });
+    showPreludeAndEnableStart();
   }
 
-  appendStage1Message({
-    author: 'System',
-    image: 'images/anisha.jpg',
-    text: '[AUTH] Token expired. Session expired.',
-    type: 'system'
-  });
-
-  await wait(1160);
-  continueLink.classList.add('show');
-}
-
-function runStage1Chat() {
-  startLiveDateTime();
-
-  if (startConversationBtn) {
-    startConversationBtn.addEventListener('click', startStage1Conversation, { once: true });
-  }
-
-  showRmPreludeThenEnableStart();
-}
-
-document.addEventListener('DOMContentLoaded', runStage1Chat, { once: true });
+  document.addEventListener('DOMContentLoaded', init, { once: true });
+})();
