@@ -65,39 +65,8 @@
           </aside>
         </div>
       </div>
-
-      <section id="stage1-chat" class="stage1-chat hidden" aria-live="polite">
-        <header class="chat-header-stage2">
-          <div class="chat-brand-stage2">
-            <img src="images/anisha.jpg" alt="Anisha" class="chat-avatar-stage2" />
-            <div class="chat-identity-stage1">
-              <h2>Anisha</h2>
-              <p class="chat-status-stage1"><span class="online-dot-stage1"></span>online now • secure chat</p>
-            </div>
-          </div>
-          <div class="chat-header-right-stage1">
-            <span class="chip subtle">end-to-end encrypted</span>
-            <span id="live-datetime-stage1" class="chat-live-time-stage1" aria-live="polite"></span>
-          </div>
-        </header>
-
-        <div class="chat-body-stage2">
-          <div id="chat-stream-stage1" class="chat-stream-stage2"></div>
-          <p class="message-list-note">RM is opening the chat. Start Conversation will appear after the first message.</p>
-        </div>
-
-        <div class="chat-footer-stage2">
-          <button id="start-conversation-btn" class="primary-btn start-conversation-btn hidden" type="button">Start conversation</button>
-          <a id="continue-link" class="primary-btn hidden-link proceed-btn" href="stage2.html">Proceed</a>
-        </div>
-      </section>
     </section>
   </main>
-
-  <button id="music-toggle-btn" class="music-premium-btn" type="button" aria-pressed="true" aria-label="Toggle background music">
-    <span class="music-dot" aria-hidden="true"></span>
-    <span class="music-label">Music On</span>
-  </button>
 
   <template id="member-template">
     <article class="member-chip">
@@ -105,30 +74,6 @@
       <div class="member-name"></div>
     </article>
   </template>
-
-  <template id="message-template-stage1">
-    <article class="chat-bubble-stage2">
-      <div class="chat-meta-stage2">
-        <img class="chat-avatar-small-stage2" alt="" />
-        <span class="chat-name-stage2"></span>
-        <span class="chat-time-stage2"></span>
-      </div>
-      <p class="chat-text-stage2"></p>
-    </article>
-  </template>
-
-  <template id="typing-template-stage1">
-    <article class="typing-stage2">
-      <img class="chat-avatar-small-stage2" alt="" />
-      <div class="typing-dots-stage2"><span></span><span></span><span></span></div>
-    </article>
-  </template>
-
-  <audio id="stage1-bgm" preload="auto" loop>
-    <source src="audio/song.mp3" type="audio/mpeg" />
-  </audio>
-
-  <script src="music-system.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
