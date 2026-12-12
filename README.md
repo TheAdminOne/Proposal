@@ -1,7 +1,7 @@
 # Proposal
 
 <p align="center">
-  <a href="https://mrnayekofficial.github.io/Proposal/"><img src="https://img.shields.io/badge/Live-Demo-00C2FF?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo" /></a>
+  <a href="https://theadminone.github.io/Proposal/"><img src="https://img.shields.io/badge/Live-Demo-00C2FF?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo" /></a>
   <img src="https://img.shields.io/badge/Stage-1%20%E2%86%92%202%20%E2%86%92%203-FF5FA2?style=for-the-badge" alt="3 Stage Flow" />
   <img src="https://img.shields.io/badge/Music-One%20Song%20System-7CFFB2?style=for-the-badge" alt="One Song Music" />
   <img src="https://img.shields.io/badge/Responsive-Mobile%20Ready-8A7DFF?style=for-the-badge" alt="Responsive" />
@@ -11,7 +11,7 @@ An interactive, story-driven web experience with cinematic transitions, animated
 
 ## Live Website
 
-- Open here: [https://mrnayekofficial.github.io/Proposal/](https://mrnayekofficial.github.io/Proposal/)
+- Open here: [https://theadminone.github.io/Proposal/](https://theadminone.github.io/Proposal/)
 
 ## Highlights
 
